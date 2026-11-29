@@ -1,24 +1,110 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Edwin Ulysses Diaz's engineering portfolio">
-  <title>Edwin Ulysses Diaz | Engineering Portfolio</title>
+  <title>Edwin Ulysses Diaz | Computer Engineering Portfolio</title>
+  <meta name="description" content="Georgia Tech computer engineering student and Marine Corps veteran building embedded software, robotics, and signal-processing projects.">
+  <link rel="canonical" href="https://eudiaz.github.io/">
+
+  <!-- Link preview (LinkedIn, Discord, Slack, iMessage) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Edwin Ulysses Diaz | Computer Engineering Portfolio">
+  <meta property="og:description" content="Embedded software, robotics, and signal-processing projects from a Georgia Tech computer engineering student and Marine Corps veteran.">
+  <meta property="og:url" content="https://eudiaz.github.io/">
+  <meta property="og:image" content="https://eudiaz.github.io/ePortfolioPhoto.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Simple favicon so the browser tab isn't blank -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A4%96%3C/text%3E%3C/svg%3E">
+
   <link rel="stylesheet" href="style.css">
+
+  <!--
+    Additions only. These use currentColor and inherit so they pick up
+    your existing theme from style.css. Move them into style.css if you like.
+  -->
+  <style>
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+    section[id] { scroll-margin-top: 5rem; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      padding: .6rem 1rem;
+      background: #fff;
+      color: #000;
+      z-index: 100;
+    }
+    .skip-link:focus { left: 0; }
+
+    a:focus-visible,
+    .button:focus-visible,
+    .secondary:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 3px;
+    }
+
+    .open-to {
+      margin: 1.25rem 0 0;
+      opacity: .8;
+    }
+
+    .project dl { margin: .75rem 0 1rem; }
+    .project dt {
+      font-weight: 700;
+      margin-top: .6rem;
+    }
+    .project dd { margin: .15rem 0 0; }
+
+    .status {
+      display: inline-block;
+      margin: 0 0 .5rem;
+      padding: .15rem .6rem;
+      border: 1px solid currentColor;
+      border-radius: 999px;
+      font-size: .8rem;
+      opacity: .85;
+    }
+
+    .project-links {
+      margin: 1rem 0 0;
+      font-weight: 600;
+    }
+
+    .more-projects { margin-top: 2rem; }
+
+    .skill-groups h4 { margin: 1rem 0 .25rem; }
+    .skill-groups ul,
+    .contact-list {
+      margin: 0;
+      padding-left: 1.1rem;
+    }
+    .contact-list {
+      list-style: none;
+      padding-left: 0;
+    }
+    .contact-list li { margin: .4rem 0; }
+  </style>
 </head>
 
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <header>
-    <nav>
+    <nav aria-label="Main">
       <a class="brand" href="#home">
         ENGINEERING<span> / PORTFOLIO</span>
       </a>
 
       <div class="links">
         <a href="#about">About</a>
-        <a href="projects.html">Projects</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
         <a href="#roadmap">Career Goals</a>
         <a href="#resume">Resume</a>
         <a href="#contact">Contact</a>
@@ -26,7 +112,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main">
     <section id="home" class="hero">
       <div class="hero-layout">
 
@@ -50,9 +136,15 @@
           </p>
 
           <div class="actions">
-            <a class="button" href="#projects">Explore projects ↗</a>
-            <a class="secondary" href="#about">More about me →</a>
+            <a class="button" href="#projects">See my projects ↗</a>
+            <a class="secondary" href="assets/resume.pdf"
+               target="_blank" rel="noopener">Download resume →</a>
           </div>
+
+          <p class="open-to">
+            Looking for embedded software and robotics internships,
+            and project teams to join.
+          </p>
         </div>
 
         <div class="hero-image">
@@ -60,6 +152,7 @@
             class="hero-photo"
             src="ePortfolioPhoto.jpg"
             alt="Edwin Ulysses Diaz holding a robot in a robotics laboratory"
+            decoding="async"
           >
         </div>
 
@@ -91,6 +184,12 @@
         I am especially interested in robotics, autonomous
         systems, and dependable embedded devices.
       </p>
+
+      <!--
+        TODO (optional, high impact): add one specific moment here, e.g.
+        the first time hardware did what your code told it to, or a
+        problem you debugged. One concrete story beats three general lines.
+      -->
     </section>
 
     <section id="projects">
@@ -98,25 +197,43 @@
       <h2>Technical projects</h2>
 
       <div class="cards">
+
         <article class="project">
           <div class="visual">
             01 <span>MCU / DATA ACQUISITION</span>
           </div>
 
+          <p class="status">In progress</p>
           <h3>PSoC Real-Time Data Acquisition</h3>
 
-          <p>
-            Developing a microcontroller-based system using
-            a PSoC 5LP board and joystick input. The project
-            explores analog sensing, hardware integration,
-            and firmware development.
-          </p>
+          <dl>
+            <dt>Goal</dt>
+            <dd>Read analog joystick input accurately and in real time.</dd>
+            <dt>Approach</dt>
+            <dd>
+              Firmware in embedded C on a PSoC 5LP board, sampling the
+              joystick through the ADC and wiring the hardware myself.
+            </dd>
+          </dl>
+
+          <!--
+            TODO: add a "Result" line (dt/dd) once you have one, e.g.
+            sampling rate, resolution, or what the joystick controls.
+            TODO: add a photo or wiring diagram here, for example:
+            <figure>
+              <img src="assets/psoc-setup.jpg" alt="PSoC 5LP board wired to a joystick on a breadboard">
+              <figcaption>PSoC 5LP and joystick setup.</figcaption>
+            </figure>
+          -->
 
           <p class="tags">
             PSoC 5LP · Embedded C · ADC · Hardware
           </p>
 
-          <small>Discovery Project — feature in progress</small>
+          <p class="project-links">
+            <!-- TODO: point to the specific repo once it exists -->
+            <a href="https://github.com/eudiaz" target="_blank" rel="noopener">Code on GitHub ↗</a>
+          </p>
         </article>
 
         <article class="project">
@@ -126,15 +243,35 @@
 
           <h3>Python Radar Simulator</h3>
 
-          <p>
-            Implemented a radar range-equation simulation
-            to investigate how received power and
-            signal-to-noise ratio change with target distance.
-            Produced plots to visualize the results.
-          </p>
+          <dl>
+            <dt>Goal</dt>
+            <dd>
+              See how received power and signal-to-noise ratio change
+              as a target moves farther away.
+            </dd>
+            <dt>Approach</dt>
+            <dd>
+              Implemented the radar range equation in Python with NumPy
+              and plotted the results with Matplotlib.
+            </dd>
+          </dl>
+
+          <!--
+            TODO: add your best plot here (SNR vs. distance is perfect):
+            <figure>
+              <img src="assets/radar-snr-plot.png" alt="Plot of signal-to-noise ratio decreasing as target distance increases">
+              <figcaption>SNR falls as range increases.</figcaption>
+            </figure>
+            TODO: add a "Result" line with one concrete finding, e.g. how
+            SNR changes when range doubles.
+          -->
 
           <p class="tags">
             Python · NumPy · Matplotlib · Radar
+          </p>
+
+          <p class="project-links">
+            <a href="https://github.com/eudiaz" target="_blank" rel="noopener">Code on GitHub ↗</a>
           </p>
         </article>
 
@@ -145,27 +282,87 @@
 
           <h3>Software-Defined Radio Exploration</h3>
 
-          <p>
-            Explored radio-frequency reception with an
-            RTL-SDR receiver and a Raspberry Pi-based setup,
-            gaining hands-on exposure to signal capture
-            and radio tools.
-          </p>
+          <dl>
+            <dt>Goal</dt>
+            <dd>Get hands-on with receiving and capturing radio signals.</dd>
+            <dt>Approach</dt>
+            <dd>
+              Used an RTL-SDR receiver with a Raspberry Pi to capture
+              signals and try common radio tools.
+            </dd>
+          </dl>
+
+          <!--
+            TODO: add a screenshot of a captured signal or spectrum, plus
+            one sentence on what you received or learned.
+          -->
 
           <p class="tags">
             RTL-SDR · Raspberry Pi · RF
           </p>
+
+          <p class="project-links">
+            <a href="https://github.com/eudiaz" target="_blank" rel="noopener">Code on GitHub ↗</a>
+          </p>
         </article>
+
       </div>
 
-      <p class="note">
-        Project documentation, photographs, diagrams,
-        and code links will be added as work progresses.
+      <p class="more-projects">
+        <a href="projects.html">See full project write-ups →</a>
       </p>
     </section>
 
+    <section id="skills">
+      <p class="eyebrow">03 / TOOLKIT</p>
+      <h2>Skills & experience</h2>
+
+      <div class="two skill-groups">
+        <div>
+          <h3>Technical skills</h3>
+
+          <h4>Languages</h4>
+          <ul>
+            <li>Python</li>
+            <li>C (embedded)</li>
+            <li>C++ (learning)</li>
+          </ul>
+
+          <h4>Hardware & platforms</h4>
+          <ul>
+            <li>PSoC 5LP and microcontrollers</li>
+            <li>Raspberry Pi</li>
+            <li>RTL-SDR</li>
+            <li>Breadboarding</li>
+          </ul>
+
+          <h4>Tools & methods</h4>
+          <ul>
+            <li>Git</li>
+            <li>NumPy and Matplotlib</li>
+            <li>Radar simulation</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Leadership & collaboration</h3>
+          <ul>
+            <li>Marine Corps service</li>
+            <li>Veterans' community leadership</li>
+            <li>Robotics club leadership</li>
+            <li>Peer support and technical projects</li>
+          </ul>
+
+          <!--
+            TODO: add 1 or 2 concrete lines, e.g. your role in the robotics
+            club, team size, what you led or built, and what came of it.
+          -->
+        </div>
+      </div>
+    </section>
+
     <section id="roadmap">
-      <p class="eyebrow">03 / DIRECTION</p>
+      <p class="eyebrow">04 / DIRECTION</p>
       <h2>Career goals & ECE roadmap</h2>
 
       <p>
@@ -189,6 +386,7 @@
             Join collaborative engineering projects,
             pursue internships, and practice hardware debugging.
           </p>
+          <!-- TODO: add a target, e.g. "Summer 2027 embedded internship". -->
         </div>
 
         <div>
@@ -201,49 +399,21 @@
       </div>
     </section>
 
-    <section id="skills">
-      <p class="eyebrow">04 / TOOLKIT</p>
-      <h2>Skills & experience</h2>
-
-      <div class="two">
-        <div>
-          <h3>Technical interests & experience</h3>
-          <p>
-            Python, C/C++ learning, Raspberry Pi,
-            PSoC 5LP, microcontrollers, breadboarding,
-            Git, radar simulation, and software-defined radio.
-          </p>
-        </div>
-
-        <div>
-          <h3>Leadership & collaboration</h3>
-          <p>
-            Marine Corps service, veterans' community
-            leadership, robotics club leadership,
-            peer support, and technical projects.
-          </p>
-        </div>
-      </div>
-    </section>
-
     <section id="resume">
       <p class="eyebrow">05 / CREDENTIALS</p>
       <h2>Resume</h2>
 
       <p>
-        My resume highlights my education, leadership,
+        My resume covers my education, leadership,
         military service, and engineering projects.
       </p>
 
       <p>
+        <!-- Make sure assets/resume.pdf is uploaded, or this link will 404. -->
         <a class="button" href="assets/resume.pdf"
            target="_blank" rel="noopener">
-          View / download resume ↗
+          Download resume (PDF) ↗
         </a>
-      </p>
-
-      <p class="note">
-        Resume link will work after uploading assets/resume.pdf.
       </p>
     </section>
 
@@ -257,17 +427,18 @@
         engineering opportunities.
       </p>
 
-      <p>
-        <a href="https://github.com/eudiaz"
-           target="_blank" rel="noopener">
-          Visit my GitHub ↗
-        </a>
-      </p>
+      <ul class="contact-list">
+        <!-- TODO: add your email and LinkedIn, then uncomment:
+        <li><a href="mailto:YOUR_EMAIL">Email me</a></li>
+        <li><a href="https://www.linkedin.com/in/YOUR_HANDLE" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+        -->
+        <li><a href="https://github.com/eudiaz" target="_blank" rel="noopener">GitHub ↗</a></li>
+      </ul>
     </section>
   </main>
 
   <footer>
-    © 2026 · Edwin Ulysses Diaz · Georgia Tech ECE 1100
+    © 2026 · Edwin Ulysses Diaz · Georgia Tech, Computer Engineering
   </footer>
 </body>
 </html>
