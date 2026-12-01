@@ -304,3 +304,16 @@ footer {
     padding: 60px 0;
   }
 }
+.contact-list {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 30px;
+  list-style: none;
+  padding: 0;
+}
+
+.contact-list li {
+  margin: 0;
+}
